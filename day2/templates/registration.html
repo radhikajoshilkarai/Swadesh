@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register | Swadesh – Tradition • Culture • Pride</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --maroon: #7a1212;
+      --maroon-dark: #5e0c0c;
+      --gold: #c8832a;
+      --gold-light: #f0b95c;
+      --cream: #fdf1dc;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #2e1a1a;
+      background: radial-gradient(circle at 30% 30%, #fff6e6, var(--cream) 60%, #f7e2c0);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+
+    /* ---------- Header ---------- */
+    header { position: relative; padding: 12px 0; border-bottom: 2px solid var(--gold); background: var(--cream); }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand .lotus { font-size: 3.4rem; color: var(--gold); line-height: 1; }
+    .brand h1 { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 3.2rem; color: var(--maroon); margin: 0; line-height: 1; }
+    .brand small { display: block; font-family: 'Playfair Display', serif; color: var(--maroon); font-size: 1rem; letter-spacing: .5px; }
+    .nav-divider { width: 2px; height: 80px; background: var(--gold); margin: 0 22px; }
+    .header-quote { font-family: 'Great Vibes', cursive; font-size: 1.9rem; color: var(--maroon); line-height: 1.1; }
+    .header-quote::after { content: ""; display: block; width: 90%; height: 3px; background: var(--maroon); border-radius: 50%; margin-top: 2px; }
+    .nav-link-x {
+      color: #3b1d1d; text-decoration: none; padding: 8px 14px; border-radius: 30px;
+      display: inline-flex; align-items: center; gap: 8px; font-weight: 500; transition: .3s;
+    }
+    .nav-link-x:hover { color: var(--maroon); transform: translateY(-2px); }
+    .btn-login-top { background: var(--maroon); color: #fff; border-radius: 40px; padding: 10px 26px; border: 0; font-weight: 500; transition: .3s; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+    .btn-login-top:hover { background: var(--maroon-dark); color: #fff; transform: translateY(-2px); }
+
+    /* ---------- Decorative corners ---------- */
+    .corner { position: absolute; font-size: 7rem; color: rgba(200,131,42,.28); pointer-events: none; z-index: 0; line-height: 1; }
+    .c-tl { top: -30px; left: -25px; }
+    .c-tr { top: 0; right: -25px; }
+    .c-br { bottom: -25px; right: -25px; }
+
+    /* ---------- Main ---------- */
+    main { position: relative; flex: 1; overflow: hidden; padding: 40px 0; }
+
+    /* Left art */
+    .art-panel { position: relative; min-height: 600px; z-index: 1; }
+    .swoosh { position: absolute; border-radius: 100px 20px 100px 20px; }
+    .sw-saffron { width: 420px; height: 80px; background: linear-gradient(90deg, #ff9933, #ffc27a); top: 0; left: -90px; transform: rotate(-20deg); }
+    .sw-green { width: 360px; height: 65px; background: linear-gradient(90deg, #138808, #7fbf6a); top: 100px; left: -80px; transform: rotate(-12deg); }
+    .map-bg { position: absolute; top: 0; left: 30%; font-size: 14rem; color: rgba(200,131,42,.18); line-height: 1; }
+    .monuments { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-size: clamp(4rem, 8vw, 7rem); }
+    .figures { position: absolute; left: 0; right: 0; top: 260px; text-align: center; font-size: clamp(3rem, 6vw, 5rem); }
+    .monuments span, .figures span { display: inline-block; animation: bob 4.5s ease-in-out infinite; filter: drop-shadow(0 8px 8px rgba(0,0,0,.25)); }
+    .monuments span:nth-child(2), .figures span:nth-child(even) { animation-delay: .8s; }
+    .monuments span:nth-child(3), .figures span:nth-child(3n) { animation-delay: 1.4s; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    .shop-banner {
+      position: absolute; left: -12px; right: 0; bottom: 0; height: 130px; z-index: 2;
+      background: var(--maroon); color: #fff; border-top: 4px solid var(--gold);
+      border-radius: 0 160px 0 0 / 0 70px 0 0;
+      display: flex; flex-direction: column; justify-content: center; padding-left: 8%;
+    }
+    .shop-banner h3 { font-family: 'Great Vibes', cursive; font-size: clamp(1.8rem, 3.2vw, 2.6rem); margin: 0; color: #fff; }
+    .shop-banner .orn { display: flex; align-items: center; gap: 10px; color: var(--gold-light); max-width: 330px; }
+    .shop-banner .orn::before, .shop-banner .orn::after { content: ""; flex: 1; height: 2px; background: var(--gold-light); }
+
+    /* Register card */
+    .reg-card {
+      position: relative; z-index: 1; background: rgba(255, 249, 237, .96);
+      border: 2px solid var(--gold-light); border-radius: 26px; padding: 34px 34px 22px;
+      box-shadow: 0 20px 45px rgba(122,18,18,.18);
+      animation: fadeUp .9s both;
+    }
+    .reg-card::before {
+      content: ""; position: absolute; inset: 6px; border: 1px solid var(--gold-light); border-radius: 20px; pointer-events: none;
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+    .card-lotus { position: absolute; top: -28px; left: 50%; transform: translateX(-50%); background: var(--cream); padding: 0 14px; color: var(--gold); font-size: 3rem; line-height: 1; }
+    .reg-title { font-family: 'Playfair Display', serif; font-weight: 800; color: var(--maroon); font-size: clamp(2rem, 3.4vw, 2.8rem); text-align: center; margin: 14px 0 4px; }
+    .reg-sub { text-align: center; margin-bottom: 6px; }
+    .diamond-line { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 20px; color: var(--maroon); }
+    .diamond-line::before, .diamond-line::after { content: ""; width: 120px; height: 1px; background: var(--gold); }
+    .diamond-line i { font-size: .7rem; }
+
+    .field { position: relative; }
+    .field > i.lead-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 1.35rem; color: #2a1111; z-index: 2; }
+    .field .form-control, .field .form-select {
+      height: 56px; padding-left: 56px; border-radius: 10px; border: 1px solid #b9a98e;
+      background-color: transparent; transition: .3s;
+    }
+    .field .form-control:focus, .field .form-select:focus { border-color: var(--maroon); background-color: #fff; box-shadow: 0 0 0 .25rem rgba(122,18,18,.15); }
+    .toggle-eye { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #2a1111; z-index: 2; }
+    .has-eye .form-control { padding-right: 46px; }
+
+    .form-check-input { width: 1.5em; height: 1.5em; border-color: #8c7a5e; border-radius: 6px; background-color: transparent; }
+    .form-check-input:checked { background-color: var(--maroon); border-color: var(--maroon); }
+    .reg-card a.link { color: var(--maroon); }
+    .reg-card a.link:hover { color: var(--gold); }
+
+    .btn-register {
+      background: var(--maroon); color: #fff; width: 100%; height: 58px; border-radius: 40px; border: 0;
+      font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; transition: .3s; box-shadow: 0 10px 22px rgba(122,18,18,.3);
+    }
+    .btn-register:hover { background: var(--maroon-dark); transform: translateY(-3px); box-shadow: 0 14px 28px rgba(122,18,18,.4); color: #fff; }
+    .or-line { display: flex; align-items: center; gap: 14px; margin: 8px 0; font-weight: 500; }
+    .or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: var(--gold); }
+    .btn-google {
+      width: 100%; height: 52px; border-radius: 30px; background: #fff; color: #222;
+      border: 1.5px solid var(--maroon); font-weight: 500; transition: .3s;
+    }
+    .btn-google:hover { background: #fff6e6; transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.12); }
+    .g-logo { font-weight: 700; font-size: 1.3rem; margin-right: 12px; background: conic-gradient(from -45deg, #ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .foot-orn { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--gold); margin-top: 10px; }
+    .foot-orn::before, .foot-orn::after { content: ""; width: 40px; height: 1px; background: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <i class="bi bi-flower3 corner c-tl"></i>
+    <div class="container-xl position-relative" style="z-index:1">
+      <nav class="navbar navbar-expand-lg p-0">
+        <a class="brand" href="#">
+          <span class="lotus"><i class="bi bi-flower1"></i></span>
+          <div>
+            <h1>Swadesh</h1>
+            <small>Tradition &nbsp;•&nbsp; Culture &nbsp;•&nbsp; Pride</small>
+          </div>
+        </a>
+        <div class="nav-divider d-none d-lg-block"></div>
+        <div class="header-quote d-none d-xl-block">Discover India's<br>Timeless Traditions</div>
+
+        <button class="navbar-toggler ms-auto" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="nav">
+          <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-1 ms-lg-auto mt-3 mt-lg-0">
+            <a href="#" class="nav-link-x"><i class="bi bi-house-fill"></i> Home</a>
+            <a href="#" class="nav-link-x"><i class="bi bi-bag-fill"></i> Shop</a>
+            <a href="#" class="nav-link-x"><i class="bi bi-info-circle-fill"></i> About</a>
+            <a href="#" class="nav-link-x"><i class="bi bi-telephone-fill"></i> Contact</a>
+            <a href="#" class="btn-login-top ms-lg-3 mt-2 mt-lg-0">Login <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <i class="bi bi-flower3 corner c-tr"></i>
+    <i class="bi bi-flower3 corner c-br"></i>
+
+    <div class="container-fluid px-lg-4">
+      <div class="row g-4 align-items-center">
+
+        <!-- Left artwork -->
+        <div class="col-lg-7 d-none d-lg-block">
+          <div class="art-panel">
+            <div class="swoosh sw-saffron"></div>
+            <div class="swoosh sw-green"></div>
+            <div class="map-bg"><i class="bi bi-geo-alt-fill"></i></div>
+            <div class="monuments"><span>🏛️</span><span>🕌</span><span>🛕</span></div>
+            <div class="figures"><span>🐘</span><span>🏺</span><span>🧵</span><span>💃</span><span>🌼</span></div>
+            <div class="shop-banner">
+              <h3>Shop Indian. Celebrate Indian.</h3>
+              <div class="orn"><i class="bi bi-flower1"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Register card -->
+        <div class="col-lg-5 px-lg-4">
+          <div class="reg-card">
+            <div class="card-lotus"><i class="bi bi-flower1"></i></div>
+            <h2 class="reg-title">Create Your Account</h2>
+            <p class="reg-sub">Be a part of Swadesh and explore the richness of India.</p>
+            <div class="diamond-line"><i class="bi bi-diamond-fill"></i></div>
+
+            <form id="regForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6"><div class="field"><i class="bi bi-person-fill lead-icon"></i>
+                  <input type="text" class="form-control" id="name" placeholder="Full Name" required /></div></div>
+                <div class="col-md-6"><div class="field"><i class="bi bi-envelope-fill lead-icon"></i>
+                  <input type="email" class="form-control" id="email" placeholder="Email Address" required /></div></div>
+
+                <div class="col-md-6"><div class="field"><i class="bi bi-telephone-fill lead-icon"></i>
+                  <input type="tel" class="form-control" id="mobile" placeholder="Mobile Number" pattern="[0-9]{10}" required /></div></div>
+                <div class="col-md-6"><div class="field has-eye"><i class="bi bi-lock-fill lead-icon"></i>
+                  <input type="password" class="form-control" id="pass" placeholder="Password" minlength="6" required />
+                  <button type="button" class="toggle-eye" data-target="pass" aria-label="Show password"><i class="bi bi-eye-slash"></i></button></div></div>
+
+                <div class="col-md-6"><div class="field has-eye"><i class="bi bi-lock-fill lead-icon"></i>
+                  <input type="password" class="form-control" id="cpass" placeholder="Confirm Password" required />
+                  <button type="button" class="toggle-eye" data-target="cpass" aria-label="Show password"><i class="bi bi-eye-slash"></i></button></div></div>
+                <div class="col-md-6"><div class="field"><i class="bi bi-geo-alt-fill lead-icon"></i>
+                  <input type="text" class="form-control" id="address" placeholder="Address" required /></div></div>
+
+                <div class="col-12"><div class="field"><i class="bi bi-pin-map-fill lead-icon"></i>
+                  <select class="form-select" id="state" required>
+                    <option value="" selected>Select State</option>
+                    <option>Andhra Pradesh</option><option>Assam</option><option>Bihar</option><option>Delhi</option>
+                    <option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Karnataka</option>
+                    <option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Odisha</option>
+                    <option>Punjab</option><option>Rajasthan</option><option>Tamil Nadu</option><option>Telangana</option>
+                    <option>Uttar Pradesh</option><option>West Bengal</option>
+                  </select></div></div>
+
+                <div class="col-12">
+                  <div class="form-check d-flex align-items-center gap-2 ps-0">
+                    <input class="form-check-input m-0" type="checkbox" id="agree" />
+                    <label class="form-check-label" for="agree">I agree to the <a href="#" class="link">Terms &amp; Conditions</a> and <a href="#" class="link">Privacy Policy</a></label>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <button type="submit" class="btn-register">Register <i class="bi bi-arrow-right ms-2"></i></button>
+                  <div class="or-line">or</div>
+                  <button type="button" class="btn-google"><span class="g-logo">G</span>Sign up with Google</button>
+                </div>
+              </div>
+            </form>
+
+            <p class="text-center mt-3 mb-0">Already have an account? <a href="#" class="link fw-medium">Login</a></p>
+            <div class="foot-orn"><i class="bi bi-flower1"></i></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Show / hide password toggles
+    document.querySelectorAll('.toggle-eye').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.target);
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.innerHTML = show ? '<i class="bi bi-eye"></i>' : '<i class="bi bi-eye-slash"></i>';
+      });
+    });
+
+    // Basic validation (demo only)
+    document.getElementById('regForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const v = id => document.getElementById(id).value.trim();
+      if (!v('name') || !v('email') || !v('mobile') || !v('pass') || !v('address') || !v('state')) {
+        alert('Please fill in all the fields.'); return;
+      }
+      if (!/^\d{10}$/.test(v('mobile'))) { alert('Enter a valid 10-digit mobile number.'); return; }
+      if (v('pass').length < 6) { alert('Password must be at least 6 characters.'); return; }
+      if (v('pass') !== v('cpass')) { alert('Passwords do not match.'); return; }
+      if (!document.getElementById('agree').checked) { alert('Please accept the Terms & Conditions and Privacy Policy.'); return; }
+      alert('Welcome to Swadesh! Your account has been created.');
+    });
+  </script>
+</body>
+</html>
